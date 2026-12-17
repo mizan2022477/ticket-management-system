@@ -37,6 +37,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
         autoLoadEntities: true,
 
+        // UUID configuration
+        uuidExtension: 'pgcrypto',
+        installExtensions: false,
+
         synchronize:
           configService.get<string>('NODE_ENV') === 'development',
 
@@ -57,7 +61,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     // Business Module
     AuthModule,
     UsersModule,
-    TicketsModule,
+    TicketsModule
   ],
   controllers: [AppController],
   providers: [AppService],
