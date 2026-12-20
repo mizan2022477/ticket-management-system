@@ -7,7 +7,7 @@ import {
   
   import { ApiProperty } from '@nestjs/swagger';
   
-  import { TicketPriority } from '../../common/enums/ticket-priority.enum.js';
+  import { TicketPriority } from '../enums/ticket-priority.enum.js';
   
   export class CreateTicketDto {
   

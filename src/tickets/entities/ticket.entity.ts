@@ -11,8 +11,8 @@ import {
   } from 'typeorm';
   
   import { User } from '../../users/entities/user.entity.js';
-  import { TicketPriority } from '../../common/enums/ticket-priority.enum.js';
-  import { TicketStatus } from '../../common/enums/ticket-status.enum.js';
+  import { TicketPriority } from '../enums/ticket-priority.enum.js';
+  import { TicketStatus } from '../enums/ticket-status.enum.js';
   
   @Entity('tickets')
   @Index('IDX_TICKETS_CREATED_BY', ['createdBy'])
