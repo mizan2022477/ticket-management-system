@@ -1,9 +1,10 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { BadRequestException, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { AppModule, ObserveInstrument } from './app.module.js';
+import { ValidationError } from 'class-validator';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -38,6 +39,19 @@ async function bootstrap() {
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
+  
+      exceptionFactory: (validationErrors: ValidationError[]) => {
+  
+        const errors = validationErrors.map((error) => ({
+          field: error.property,
+          messages: Object.values(error.constraints ?? {}),
+        }));
+  
+        return new BadRequestException({
+          message: 'Validation failed',
+          errors,
+        });
+      },
     }),
   );
 
