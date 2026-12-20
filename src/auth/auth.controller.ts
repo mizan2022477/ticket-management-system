@@ -25,6 +25,7 @@ import {
   
   import { CurrentUser } from './decorators/current-user.decorator.js';
 import type { AuthenticatedUser } from './interfaces/authenticated-user.interface.js';
+import { Public } from '../common/decorators/public.decorator.js';
   
   
   @ApiTags('Authentication')
@@ -35,6 +36,7 @@ import type { AuthenticatedUser } from './interfaces/authenticated-user.interfac
       private readonly authService: AuthService,
     ) {}
   
+    @Public()
     @Post('login')
     @HttpCode(HttpStatus.OK)
     @ApiOperation({
@@ -52,7 +54,6 @@ import type { AuthenticatedUser } from './interfaces/authenticated-user.interfac
     }
   
     @Get('me')
-    @UseGuards(JwtAuthGuard)
     @ApiBearerAuth()
     @ApiOperation({
       summary: 'Get currently authenticated user',

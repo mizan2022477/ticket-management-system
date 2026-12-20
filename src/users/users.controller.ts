@@ -17,6 +17,7 @@ import {
   
   import { UsersService } from './users.service.js';
   import { CreateUserDto } from './dto/create-user.dto.js';
+import { Public } from '../common/decorators/public.decorator.js';
   
   
   @ApiTags('Users')
@@ -28,6 +29,7 @@ import {
     ) {}
   
   
+    @Public()
     @Post()
     @HttpCode(HttpStatus.CREATED)
     @ApiOperation({

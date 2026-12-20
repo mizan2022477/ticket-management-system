@@ -7,6 +7,9 @@ import { UsersModule } from './users/users.module.js';
 import { TicketsModule } from './tickets/tickets.module.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { APP_GUARD } from '@nestjs/core';
+import { JwtAuthGuard } from './auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from './auth/guards/roles.guard.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -64,6 +67,18 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     TicketsModule
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService,
+    // First: authenticate the user.
+  {
+    provide: APP_GUARD,
+    useClass: JwtAuthGuard,
+  },
+
+  // Second: check role-based permissions.
+  {
+    provide: APP_GUARD,
+    useClass: RolesGuard,
+  },
+  ],
 })
 export class AppModule {}
