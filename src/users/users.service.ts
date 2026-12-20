@@ -94,23 +94,23 @@ import { UpdateUserDto } from './dto/update-user.dto.js';
     // Find user by email
     // Used later by AuthenticationService
     async findByEmail(email: string): Promise<User | null> {
-  
-    //   return this.userRepository.findOne({
-    //     where: {
-    //       email: email.trim().toLowerCase(),
-    //     },
-    //     select: [
-    //       'id',
-    //       'fullName',
-    //       'email',
-    //       'passwordHash',
-    //       'role',
-    //       'isActive',
-    //       'createdAt',
-    //       'updatedAt',
-    //     ],
-    //   });
-    return null;
+
+      return this.userRepository.findOne({
+        where: {
+          email: email.trim().toLowerCase(),
+        },
+    
+        select: {
+          id: true,
+          fullName: true,
+          email: true,
+          passwordHash: true,
+          role: true,
+          isActive: true,
+          createdAt: true,
+          updatedAt: true,
+        },
+      });
     }
   
   
